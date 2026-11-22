@@ -365,6 +365,14 @@ button {
   text-wrap: pretty;
 }
 
+.hero__lede strong {
+  font-weight: 600;
+}
+
+.hero__copy .text-link {
+  margin-top: 1.4rem;
+}
+
 .hero-scroll {
   display: inline-flex;
   flex-direction: column;

@@ -1,6 +1,6 @@
 # Darasimi Oyebisi — AI Creative Producer
 
-A one-page portfolio for Oluwadarasimi “Darasimi” Oyebisi. Built as a static site with hand-written HTML, CSS, and vanilla JavaScript — no framework and no build step.
+A static portfolio and case-study site for Oluwadarasimi “Darasimi” Oyebisi. Built with hand-written HTML, CSS, and vanilla JavaScript — no framework and no build step.
 
 **Live site:** https://darasimi-oyebisi.pages.dev/  
 **Backup:** https://darasimi199.github.io/portfolio/  
@@ -8,10 +8,11 @@ A one-page portfolio for Oluwadarasimi “Darasimi” Oyebisi. Built as a static
 
 ## What is included
 
-- One-page editorial portfolio with selected work for Goodnews, Efamol, and PharmacyOS
+- Editorial homepage with selected work for Goodnews, Efamol, and PharmacyOS
+- Indexable service page targeting “AI Creative Producer in Lagos”
+- Indexable case-study pages with full films, project notes, and stills
 - Desktop hover previews with muted vertical loops
-- In-page case-study overlays with full films, project notes, and stills
-- Shareable case-study hashes: `#goodnews`, `#efamol`, `#pharmacyos`
+- Legacy in-page case-study overlays for old shared hashes: `#goodnews`, `#efamol`, `#pharmacyos`
 - Light/dark mode with persisted preference
 - Live Lagos time in the header and footer
 - Responsive layouts for desktop, tablet, and mobile
@@ -28,17 +29,24 @@ A one-page portfolio for Oluwadarasimi “Darasimi” Oyebisi. Built as a static
 ## Structure
 
 ```text
-index.html                 Main page and static copy
+index.html                              Main page and static copy
+ai-creative-producer-lagos/index.html   Service page for the Lagos search query
+work/
+  goodnews/index.html                   Goodnews case study
+  efamol/index.html                     Efamol case study
+  pharmacyos/index.html                 PharmacyOS case study
 assets/
-  css/styles.css           Design system and all layout
-  js/main.js               Project data and interactions
-  fonts/                   Self-hosted WOFF2 fonts
-  img/                     Favicon and social preview image
+  css/styles.css                        Design system and shared layout
+  css/pages.css                         Inner-page and case-study styles
+  js/main.js                            Project data and interactions
+  fonts/                                Self-hosted WOFF2 fonts
+  img/                                  Favicon and social preview image
   media/
-    goodnews/              Full films, previews, posters, stills
+    goodnews/                           Full films, previews, posters, stills
     efamol/
     pharmacyos/
     stills/
+sitemap.xml
 robots.txt
 .nojekyll
 ```
@@ -89,18 +97,43 @@ The public access key is stored in the hidden `access_key` field in `index.html`
 
 If you change the destination email later, create a new Web3Forms access key and replace the existing key.
 
+## SEO structure
+
+The site now has separate, indexable pages for the main commercial query and for each project:
+
+- `/` — brand homepage, targeting “Darasimi Oyebisi” and “AI Creative Producer in Lagos”
+- `/ai-creative-producer-lagos/` — primary service page, targeting “AI Creative Producer in Lagos”
+- `/work/goodnews/`, `/work/efamol/`, `/work/pharmacyos/` — case studies targeting long-tail project and service queries
+
+The service page includes `Person`, `Service`, `FAQPage`, and `BreadcrumbList` structured data. Case-study pages include `CreativeWork` and `BreadcrumbList` data. `sitemap.xml` lists every indexable page, and `robots.txt` points to it.
+
+When a custom domain is connected:
+
+1. Update the `canonical`, `og:url`, and `twitter:image` URLs on every page.
+2. Update the absolute URLs in `sitemap.xml`, `robots.txt`, the JSON-LD blocks, and the Web3Forms redirect.
+3. Add the domain to Google Search Console and submit `sitemap.xml`.
+
+Add LinkedIn, Behance, Dribbble, or other profile URLs to the `sameAs` array in the Person schema when they are available. Do not invent profile URLs.
+
 ## Editing project content
 
-All case-study content is in `assets/js/main.js` inside the `projects` object:
+The indexable case-study pages are static HTML:
 
-- titles and descriptions
-- project metadata
-- video and poster paths
-- still paths and alt text
-- next-project links
-- preview labels
+- `work/goodnews/index.html`
+- `work/efamol/index.html`
+- `work/pharmacyos/index.html`
 
-A project row can be repointed by changing its `data-project` attribute in `index.html`.
+Update the copy, metadata, videos, stills, and structured data directly in those files. Keep the visible copy and the `CreativeWork` JSON-LD in sync.
+
+The `projects` object in `assets/js/main.js` still powers:
+
+- the desktop hover previews
+- the legacy case-study dialog for old `#goodnews`, `#efamol`, and `#pharmacyos` links
+- the “next project” navigation inside that dialog
+
+When project media or metadata changes, update both the static page and the matching `projects` entry.
+
+A project row can be repointed by changing its `href` and `data-project` attributes in `index.html`.
 
 ## Media notes
 
@@ -112,10 +145,13 @@ A project row can be repointed by changing its `data-project` attribute in `inde
 
 ## Still to add
 
-- Any additional social links (LinkedIn, Behance, Vimeo, YouTube)
-- CV PDF and headshot, if desired
+- LinkedIn, Behance, Vimeo, or YouTube URLs in the Person `sameAs` data
+- A custom domain, then update every canonical and absolute URL
+- Google Business Profile if the studio is eligible as a service-area business
+- A Lagos/Nigeria local citation and backlink pass
 - Any real campaign metrics, credits, or client quotes
-- Custom domain, if one is purchased later
+- Page-specific Open Graph images for the service page and case studies
+- CV PDF and headshot, if desired
 
 ## Credits
 

@@ -81,6 +81,7 @@
           alt: "Model in a white Goodnews T-shirt with printed details."
         }
       ],
+      url: "work/goodnews/",
       next: "efamol"
     },
 
@@ -133,6 +134,7 @@
           alt: "Efamol bottle among white roses on a stone wall."
         }
       ],
+      url: "work/efamol/",
       next: "pharmacyos"
     },
 
@@ -186,6 +188,7 @@
           alt: "PharmacyOS interface showing an ERP sync visual."
         }
       ],
+      url: "work/pharmacyos/",
       next: "goodnews"
     }
   };
@@ -426,6 +429,10 @@
               </ul>
 
               <p class="case-credits">${project.credits}</p>
+
+              <a class="case-page-link" href="${project.url}">
+                View full case study <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -511,10 +518,10 @@
       }
     };
 
-    $$(".project-row").forEach((row) => {
+    $$("[data-case-link]").forEach((row) => {
       row.addEventListener("click", (event) => {
         event.preventDefault();
-        openCase(row.dataset.project);
+        openCase(row.dataset.caseLink);
       });
     });
 
