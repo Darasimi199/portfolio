@@ -147,18 +147,23 @@
       client: "PharmacyOS",
       year: "2026",
       industry: "Pharma / B2B SaaS",
-      scope: "2 films",
+      scope: "3 films",
       role: "Concept, script, motion design, AI-assisted production",
       brief:
         "PharmacyOS simplifies complex distributor operations, but the product’s value was hard to explain in a static post. The brand needed motion that could make operational detail feel clear and immediate.",
       system:
-        "I turned wholesale ordering, SKU parsing, and ERP syncing into a pair of vertical motion films—using a consistent blue-green visual language, simple metaphors, and direct on-screen copy.",
+        "I turned wholesale ordering, unstructured orders, SKU parsing, and ERP syncing into three vertical motion films—including a Vox-style explainer—using a consistent blue-green visual language, simple metaphors, and direct on-screen copy.",
       result:
         "Used across PharmacyOS’s social channels to introduce the platform and increase visibility.",
-      output: ["2 vertical motion films", "A repeatable visual system for product stories"],
+      output: ["3 vertical motion films", "A repeatable visual system for product stories"],
       credits:
         "Concept, script, motion design, AI-assisted production — Darasimi Oyebisi.",
       videos: [
+        {
+          src: "assets/media/pharmacyos/pharmacyos-vox.mp4",
+          poster: "assets/media/pharmacyos/pharmacyos-vox-poster.webp",
+          label: "PharmacyOS — Vox-style explainer"
+        },
         {
           src: "assets/media/pharmacyos/pharmacyos-excellent.mp4",
           poster: "assets/media/pharmacyos/pharmacyos-excellent-poster.webp",
@@ -171,6 +176,14 @@
         }
       ],
       stills: [
+        {
+          src: "assets/media/pharmacyos/pharmacyos-vox-01.webp",
+          alt: "PharmacyOS Vox-style explainer frame showing a distributor warehouse in Nigeria."
+        },
+        {
+          src: "assets/media/pharmacyos/pharmacyos-vox-poster.webp",
+          alt: "PharmacyOS Vox-style explainer frame showing 70% unstructured orders."
+        },
         {
           src: "assets/media/pharmacyos/pharmacyos-01.webp",
           alt: "PharmacyOS interface showing manual order entry and an error warning."
@@ -213,7 +226,7 @@
       category: "Pharma / SaaS",
       name: "PharmacyOS",
       caption: "The System in Motion",
-      foot: ["2026", "9:16", "Motion"]
+      foot: ["2026", "9:16", "Explainer"]
     }
   };
 
